@@ -106,8 +106,16 @@ final class Gateway extends \WC_Payment_Gateway {
 			$checkout = $sdk->payments->createCheckout( $params );
 		} catch ( GnakryPayException $e ) {
 			( new WC_Logger_Adapter( $settings->is_debug() ) )->log( 'error', 'Création du paiement refusée : ' . $e->getMessage(), array( 'order' => $order->get_id() ) );
+			// Le détail (clé refusée, domaine non déclaré…) reste réservé à l'administration :
+			// note de commande + message affiché seulement à un gestionnaire de la boutique.
+			$order->add_order_note( sprintf( /* translators: %s: error message */ __( 'Création du paiement GnakryPay impossible : %s', 'gnakrypay-for-woocommerce' ), $e->getMessage() ) );
 			$order->save();
-			wc_add_notice( __( 'Le paiement n’a pas pu être lancé. Réessayez ou choisissez un autre moyen.', 'gnakrypay-for-woocommerce' ), 'error' );
+			$notice = __( 'Le paiement n’a pas pu être lancé. Réessayez ou choisissez un autre moyen.', 'gnakrypay-for-woocommerce' );
+			if ( current_user_can( 'manage_woocommerce' ) ) {
+				/* translators: %s: error message */
+				$notice .= ' ' . sprintf( __( '[Visible des administrateurs seulement] Raison : %s', 'gnakrypay-for-woocommerce' ), $e->getMessage() );
+			}
+			wc_add_notice( $notice, 'error' );
 
 			return array( 'result' => 'failure' );
 		}
