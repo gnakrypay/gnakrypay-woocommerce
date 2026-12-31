@@ -3,7 +3,7 @@
  * Plugin Name:       GnakryPay for WooCommerce
  * Plugin URI:        https://gnakrypay.com
  * Description:       Encaissez en Orange Money, MTN MoMo et par carte avec GnakryPay.
- * Version:           0.1.0
+ * Version:           0.1.1
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Requires Plugins:  woocommerce
@@ -18,7 +18,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'GNAKRYPAY_WOO_VERSION', '0.1.0' );
+define( 'GNAKRYPAY_WOO_VERSION', '0.1.1' );
 define( 'GNAKRYPAY_WOO_FILE', __FILE__ );
 define( 'GNAKRYPAY_WOO_DIR', plugin_dir_path( __FILE__ ) );
 define( 'GNAKRYPAY_WOO_URL', plugin_dir_url( __FILE__ ) );

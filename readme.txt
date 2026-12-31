@@ -4,7 +4,7 @@ Tags: payment, mobile money, guinea, orange money, mtn
 Requires at least: 6.0
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 0.1.0
+Stable tag: 0.1.1
 License: GPLv2 or later
 
 Encaissez en Orange Money, MTN MoMo et par carte avec GnakryPay.
@@ -19,5 +19,7 @@ Le client est redirigé vers une page de paiement sécurisée GnakryPay ; la com
 4. Testez en mode test, puis passez en live.
 
 == Changelog ==
+= 0.1.1 =
+* Échec de création du paiement : la raison réelle est visible des gestionnaires (note de commande et avis), le client voit un message générique. Essayé en mode test sur un vrai WooCommerce (caisse en blocs, webhook signé).
 = 0.1.0 =
 * Première version : checkout hébergé, webhooks signés, rattrapage planifié.
