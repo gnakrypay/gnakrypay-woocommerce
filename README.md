@@ -12,4 +12,9 @@ Plugin WooCommerce (checkout hébergé GnakryPay) — GPL-2.0-or-later. Construi
 composer install && composer test     # logique métier, avec des faux (sans WordPress)
 php bin/build.php                     # dist/gnakrypay-for-woocommerce.zip (SDK embarqué, espace de noms préfixé)
 ```
-**État** : la logique (`includes/` hors adaptateurs WP) est testée ; la glu WordPress/WooCommerce (passerelle, REST, blocs) est vérifiée par lint seulement et doit être essayée sur un vrai WooCommerce avant toute mise en production.
+## Prérequis côté GnakryPay
+- Le site doit être en **HTTPS** et son **domaine déclaré** dans votre compte GnakryPay : sinon l'API refuse l'adresse de retour (« ne fait partie d'aucun de vos domaines déclarés »).
+- Webhook (mode test : `POST /v1/webhooks` ; événements `payment.success`, `payment.failed`, `payment.expired`) : adresse `https://votre-site/wp-json/gnakrypay/v1/webhook`, secret à copier dans les réglages.
+- Boutique en GNF.
+
+**État** : essayé en mode test sur un vrai WooCommerce (WordPress + WooCommerce 10, caisse en blocs) : création du paiement, retour, webhook signé reçu et traité par Action Scheduler, rejeu sans doublon, affichage de GnakryPay dans la caisse en blocs. Pas encore essayé : mode live, e-mails de commande (serveur de messagerie absent du site d'essai), remboursement (non implémenté dans le SDK).
