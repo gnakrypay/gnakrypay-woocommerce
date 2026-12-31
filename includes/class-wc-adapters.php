@@ -127,9 +127,14 @@ final class WC_Order_Repository implements Order_Repository {
 		if ( '' === $reference ) {
 			return null;
 		}
-		$found = wc_get_orders(
+		// Chaque candidat est revérifié : on ne fait jamais confiance au seul filtre de la base, qui peut renvoyer
+		// une autre commande (moteur de base non standard, extension de cache…). Un paiement ne doit jamais
+		// être attribué à la mauvaise commande.
+		$candidates = wc_get_orders(
 			array(
-				'limit'      => 1,
+				'limit'      => 5,
+				'orderby'    => 'date',
+				'order'      => 'DESC',
 				'meta_query' => array(
 					array(
 						'key'   => Payment_Applier::META_REFERENCE,
@@ -138,8 +143,27 @@ final class WC_Order_Repository implements Order_Repository {
 				),
 			)
 		);
+		foreach ( (array) $candidates as $candidate ) {
+			if ( $candidate instanceof \WC_Order && (string) $candidate->get_meta( Payment_Applier::META_REFERENCE ) === $reference ) {
+				return new WC_Order_Adapter( $candidate );
+			}
+		}
+		// Repli : les commandes GnakryPay récentes, comparées côté PHP.
+		$recent = wc_get_orders(
+			array(
+				'limit'          => 100,
+				'orderby'        => 'date',
+				'order'          => 'DESC',
+				'payment_method' => 'gnakrypay',
+			)
+		);
+		foreach ( (array) $recent as $candidate ) {
+			if ( $candidate instanceof \WC_Order && (string) $candidate->get_meta( Payment_Applier::META_REFERENCE ) === $reference ) {
+				return new WC_Order_Adapter( $candidate );
+			}
+		}
 
-		return $found && $found[0] instanceof \WC_Order ? new WC_Order_Adapter( $found[0] ) : null;
+		return null;
 	}
 
 	public function find_by_id( int $id ): ?Order_Port {

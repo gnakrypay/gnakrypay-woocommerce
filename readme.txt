@@ -20,6 +20,7 @@ Le client est redirigé vers une page de paiement sécurisée GnakryPay ; la com
 
 == Changelog ==
 = 0.1.1 =
+* Recherche d'une commande par référence de paiement revérifiée côté PHP : un paiement ne peut plus être attribué à une autre commande si la base renvoie un mauvais résultat.
 * Échec de création du paiement : la raison réelle est visible des gestionnaires (note de commande et avis), le client voit un message générique. Essayé en mode test sur un vrai WooCommerce (caisse en blocs, webhook signé).
 = 0.1.0 =
 * Première version : checkout hébergé, webhooks signés, rattrapage planifié.
